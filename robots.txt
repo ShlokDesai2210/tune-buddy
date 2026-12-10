@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shlokdesai2210.github.io/tune-buddy/sitemap.xml

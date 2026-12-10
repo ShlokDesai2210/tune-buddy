@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101312">
+    <meta name="description" content="Tune guitar and ukulele strings for free with Tune Buddy's live pitch meter. Audio is analyzed in your browser and is not uploaded or recorded.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://shlokdesai2210.github.io/tune-buddy/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Tune Buddy — Free Online Guitar &amp; Ukulele Tuner">
+    <meta property="og:description" content="A free, ad-free browser tuner for guitar and ukulele with a live pitch meter and pitch history.">
+    <meta property="og:url" content="https://shlokdesai2210.github.io/tune-buddy/">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Tune Buddy — Free Online Guitar &amp; Ukulele Tuner">
+    <meta name="twitter:description" content="Tune guitar and ukulele strings for free in your browser.">
+    <title>Free Online Guitar &amp; Ukulele Tuner | Tune Buddy</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Tune Buddy",
+        "url": "https://shlokdesai2210.github.io/tune-buddy/",
+        "description": "A free browser-based guitar and ukulele tuner."
+      }
+    </script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Tune Buddy home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M17.5 5.5v13.2a5 5 0 1 1-3-4.58V9.1L24 6v10.7a5 5 0 1 1-3-4.58V8.2l-3.5 1.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>tune<span class="brand-light">buddy</span></span>
+        </a>
+        <span class="ad-free"><span></span> AD-FREE TUNER</span>
+      </header>
+
+      <section class="tuner-card" aria-label="Instrument tuner">
+        <div class="card-top">
+          <div class="instrument-switch" role="group" aria-label="Choose instrument">
+            <button class="instrument-button is-selected" type="button" data-instrument="guitar" aria-pressed="true">Guitar</button>
+            <button class="instrument-button" type="button" data-instrument="ukulele" aria-pressed="false">Ukulele</button>
+          </div>
+          <label class="tuning-select-wrap">
+            <span class="sr-only">Tuning preset</span>
+            <select id="tuning-select" aria-label="Tuning preset">
+              <option value="standard">Standard tuning</option>
+              <option value="drop-d">Drop D</option>
+            </select>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </label>
+        </div>
+
+        <div class="control-row">
+          <div id="pitch-state" class="pitch-state">
+            <span class="state-indicator"></span>
+            <span id="status-text">READY TO TUNE</span>
+          </div>
+          <button id="auto-toggle" class="auto-toggle" type="button" aria-pressed="true" aria-label="Automatic string detection">
+            <span class="auto-indicator"></span> AUTO
+          </button>
+        </div>
+
+        <div class="note-readout" aria-live="polite" aria-label="Detected note">
+          <div class="note-display">
+            <span id="note-name" class="note-name">—</span>
+            <span id="note-octave" class="note-octave"></span>
+          </div>
+          <div class="note-details">
+            <span id="frequency" class="frequency">Play a string to begin</span>
+            <span id="cents-value" class="cents-value">0 cents</span>
+          </div>
+        </div>
+
+        <section class="meter-display" aria-label="Left-to-right pitch meter">
+          <div class="meter-label meter-label-left"><span>FLAT</span><b>−50¢</b></div>
+          <div class="meter-label meter-label-center"><span>IN TUNE</span><b>0¢</b></div>
+          <div class="meter-label meter-label-right"><span>SHARP</span><b>+50¢</b></div>
+          <div class="meter-track" id="meter-track" role="img" aria-label="No pitch detected">
+            <div class="meter-ticks" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="meter-center" aria-hidden="true"></div>
+            <div class="meter-rails" aria-hidden="true"><i></i><i></i></div>
+            <div id="needle" class="needle" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <section class="trace-display" aria-label="Recent pitch movement">
+          <div class="trace-rails" aria-hidden="true"><i></i><i></i></div>
+          <svg class="trace-chart" viewBox="0 0 300 120" preserveAspectRatio="none" role="img" aria-label="Pitch movement over time">
+            <path id="pitch-trace" class="pitch-trace" d=""/>
+            <g id="pitch-trace-current" class="pitch-trace-current" hidden>
+              <circle r="7"/>
+              <path class="trace-check" d="M-3 0 -1 2.5 3.5 -3"/>
+            </g>
+          </svg>
+        </section>
+
+        <div class="instrument-heading">
+          <span id="string-order">GUITAR · OPEN STRINGS</span>
+          <span id="string-reference">STANDARD · E A D G B E</span>
+        </div>
+        <section class="instrument-stage" aria-label="Instrument strings">
+          <svg class="neck-art" viewBox="0 0 420 300" role="img" aria-label="Guitar neck with selectable open strings">
+            <defs>
+              <linearGradient id="headstock-wood" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#a85b2a"/>
+                <stop offset=".48" stop-color="#80401f"/>
+                <stop offset="1" stop-color="#522b1a"/>
+              </linearGradient>
+              <linearGradient id="fretboard-wood" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#5a3827"/>
+                <stop offset=".5" stop-color="#38251d"/>
+                <stop offset="1" stop-color="#241b18"/>
+              </linearGradient>
+              <linearGradient id="steel" x1="0" x2="1" y1="0" y2="0">
+                <stop stop-color="#66706d"/>
+                <stop offset=".48" stop-color="#e0e5df"/>
+                <stop offset="1" stop-color="#7c8580"/>
+              </linearGradient>
+              <linearGradient id="string-metal" x1="0" x2="1" y1="0" y2="0">
+                <stop stop-color="#78817c"/>
+                <stop offset=".5" stop-color="#d4d7ce"/>
+                <stop offset="1" stop-color="#747b75"/>
+              </linearGradient>
+            </defs>
+            <path class="headstock" d="M147 5 Q210 -3 273 5 L294 27 L278 78 L142 78 L126 27Z"/>
+            <path class="fretboard" d="M155 68 L265 68 L321 300 L99 300Z"/>
+            <path class="fretboard-edge" d="M155 68 L99 300 M265 68 L321 300"/>
+            <g class="frets" aria-hidden="true">
+              <path d="M146 104 L274 104 M138 137 L282 137 M130 173 L290 173 M120 213 L300 213 M108 258 L312 258 M99 299 L321 299"/>
+              <path class="fret-highlight" d="M146 102 L274 102 M138 135 L282 135 M130 171 L290 171 M120 211 L300 211 M108 256 L312 256"/>
+              <circle cx="210" cy="155" r="3.5"/><circle cx="210" cy="194" r="3.5"/><circle cx="210" cy="239" r="3.5"/>
+            </g>
+            <g id="neck-strings" class="neck-strings" aria-hidden="true"></g>
+            <g id="neck-tuners" class="neck-tuners" aria-hidden="true"></g>
+            <path class="headstock-inlay" d="M181 19 Q210 14 239 19"/>
+          </svg>
+          <div id="string-buttons" class="string-buttons" role="group" aria-label="Choose a string"></div>
+        </section>
+
+        <div class="card-footer">
+          <div class="mic-note">
+            <span class="mic-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none"><rect x="7" y="2.5" width="6" height="10" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5m-3 0h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </span>
+            <span id="mic-hint">Mic is only used while tuning</span>
+          </div>
+          <button id="start-button" class="start-button" type="button">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 5.5v9l7-4.5-7-4.5Z" fill="currentColor"/></svg>
+            <span>Start tuning</span>
+          </button>
+        </div>
+        <p id="error-message" class="error-message" role="alert" hidden></p>
+      </section>
+
+      <section class="seo-content" aria-labelledby="seo-title">
+        <h1 id="seo-title">Free Online Guitar &amp; Ukulele Tuner</h1>
+        <p class="seo-lead">Tune open strings with a live pitch meter, clear flat-or-sharp feedback, and a recent pitch trace. Choose guitar or ukulele, then allow microphone access and pluck one string at a time.</p>
+
+        <div class="seo-grid">
+          <article class="seo-block">
+            <h2>How to tune with Tune Buddy</h2>
+            <ol>
+              <li>Choose Guitar or Ukulele and select a string, or leave Auto on.</li>
+              <li>Allow microphone access over HTTPS or localhost.</li>
+              <li>Pluck one open string and adjust it until the indicator settles in the green center.</li>
+            </ol>
+          </article>
+          <article class="seo-block">
+            <h2>Standard tuning references</h2>
+            <p>Guitar standard tuning: E2, A2, D3, G3, B3, E4. Drop D lowers the sixth string to D2. Standard high-G ukulele tuning: G4, C4, E4, A4.</p>
+          </article>
+          <article class="seo-block">
+            <h2>Private, browser-based tuning</h2>
+            <p>Tune Buddy processes microphone input in your browser while tuning is active. It does not record or upload audio, and it has no ads or analytics trackers.</p>
+          </article>
+        </div>
+
+        <aside class="feedback-panel">
+          <div>
+            <h2>Trying the pre-release?</h2>
+            <p>Share a review or tell us which instrument and string needs work. Please don't include personal information or audio recordings.</p>
+          </div>
+          <div class="feedback-links">
+            <a class="feedback-link feedback-link-primary" href="https://github.com/ShlokDesai2210/tune-buddy/issues/new?template=feedback.yml" target="_blank" rel="noopener noreferrer">Share feedback</a>
+            <a class="feedback-link" href="https://github.com/ShlokDesai2210/tune-buddy" target="_blank" rel="noopener noreferrer">Star on GitHub</a>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="page-footer">NO ADS · NO RECORDINGS · JUST YOU AND YOUR SOUND</footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

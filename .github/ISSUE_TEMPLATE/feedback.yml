@@ -1,0 +1,48 @@
+name: Feedback or review
+description: Share a review, report a missed string, or suggest an improvement
+title: "[Feedback] "
+body:
+  - type: markdown
+    attributes:
+      value: Please do not include personal information or audio recordings.
+  - type: dropdown
+    id: feedback_type
+    attributes:
+      label: What would you like to share?
+      options:
+        - Review
+        - A string or pitch was not detected
+        - Feature suggestion
+    validations:
+      required: true
+  - type: dropdown
+    id: instrument
+    attributes:
+      label: Instrument
+      options:
+        - Guitar
+        - Ukulele
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: string
+    attributes:
+      label: String and tuning preset
+      description: For example, guitar low E in Standard or Drop D
+    validations:
+      required: false
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Chrome on Windows
+    validations:
+      required: false
+  - type: textarea
+    id: details
+    attributes:
+      label: Your feedback
+      description: What happened, or what did you enjoy?
+    validations:
+      required: true
